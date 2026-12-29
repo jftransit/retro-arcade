@@ -157,8 +157,7 @@
     <span class="freeplay">FREE PLAY</span>
     <h1>RETRO</h1>
     <div class="neon-sub">ARCADE</div>
-    <p class="tag">Walk up to a cabinet, tap <b>PLAY</b>, and chase the high score.
-    Six original games, free in your browser — no quarters needed.</p>
+    <p class="tag">Tap a game. Play free. Beat the high score.</p>
   </header>
 
   <div class="floor-label">— PICK YOUR CABINET —</div>
@@ -797,7 +796,7 @@ function makeRocks(){
       const sp=Math.hypot(ship.vx,ship.vy);
       if(sp>340){ship.vx*=340/sp;ship.vy*=340/sp;}
       ship.x+=ship.vx*dt;ship.y+=ship.vy*dt;wrap(ship);
-      if(input.a&&fireCd<=0){
+      if((input.a||input.pointer.down)&&fireCd<=0){
         bullets.push({x:ship.x+Math.cos(ship.ang)*20,y:ship.y+Math.sin(ship.ang)*20,
           vx:Math.cos(ship.ang)*520+ship.vx,vy:Math.sin(ship.ang)*520+ship.vy,life:.85});
         fireCd=.21;sfx.shoot();
@@ -869,14 +868,14 @@ const GAMES=[
  {id:'breaker',title:'Neon Breaker',sub:'BRICK BREAKER',make:makeBreaker,
   c1:'#4a0e4e',c2:'#8e1e63',glow:'rgba(255,46,136,.4)',
   desc:'Smash every neon brick. Angle the ball off your paddle and clear the wall.',
-  hint:'Move: <b>◀ ▶</b>, drag, or mouse · Launch: <b>A / Space / tap</b>',
+  hint:'Drag or use ◀ ▶ to move. Tap the screen to launch.',
   preview:`<svg viewBox="0 0 240 150"><rect width="240" height="150" fill="#0a0430"/>
    ${['#ff2e55','#ff8a00','#ffd400','#00e5a0'].map((c,r)=>[0,1,2,3,4,5].map(i=>`<rect x="${14+i*36}" y="${16+r*17}" width="32" height="13" rx="2" fill="${c}"/>`).join('')).join('')}
    <circle cx="150" cy="104" r="7" fill="#ffd400"/><rect x="96" y="128" width="64" height="10" rx="5" fill="#00e5ff"/></svg>`},
  {id:'defender',title:'Star Defender',sub:'SPACE SHOOTER',make:makeDefender,
   c1:'#0b1e5b',c2:'#123a8f',glow:'rgba(0,176,255,.4)',
   desc:'Hold the line against the descending swarm. Clear each wave before it lands.',
-  hint:'Move: <b>D-pad / drag</b> · Fire: hold <b>A / Space</b> (or keep finger down)',
+  hint:'Drag to move and shoot. That is it.',
   preview:`<svg viewBox="0 0 240 150"><rect width="240" height="150" fill="#04041c"/>
    ${[0,1,2,3].map(i=>`<g fill="${['#ff2e55','#ff8a00','#ffd400','#00e5a0'][i]}"><rect x="${34+i*48}" y="22" width="28" height="9"/><rect x="${28+i*48}" y="31" width="40" height="13"/><rect x="${34+i*48}" y="44" width="9" height="9"/><rect x="${53+i*48}" y="44" width="9" height="9"/></g>`).join('')}
    <rect x="117" y="84" width="6" height="16" fill="#fff176"/>
@@ -884,7 +883,7 @@ const GAMES=[
  {id:'snake',title:'Snake Byte',sub:'CLASSIC SNAKE',make:makeSnake,
   c1:'#063d24',c2:'#0a6b3a',glow:'rgba(0,229,160,.4)',
   desc:'Eat, grow, speed up — and whatever you do, don’t bite yourself.',
-  hint:'Steer: <b>D-pad, arrows, or swipe</b> · Hold <b>A</b> to boost',
+  hint:'Swipe or use the arrows to turn.',
   preview:`<svg viewBox="0 0 240 150"><rect width="240" height="150" fill="#03140b"/>
    ${[0,1,2,3,4,5].map(i=>`<rect x="${36+i*20}" y="96" width="17" height="17" rx="3" fill="${i%2?'#00e5a0':'#00c853'}"/>`).join('')}
    ${[0,1,2].map(i=>`<rect x="${136}" y="${76-i*20}" width="17" height="17" rx="3" fill="${i%2?'#00c853':'#00e5a0'}"/>`).join('')}
@@ -893,7 +892,7 @@ const GAMES=[
  {id:'racer',title:'Turbo Dodge',sub:'LANE RACER',make:makeRacer,
   c1:'#5b1a06',c2:'#9c3d08',glow:'rgba(255,138,0,.45)',
   desc:'Weave through traffic, grab the coins, and floor it with turbo.',
-  hint:'Steer: <b>◀ ▶ or drag</b> · Turbo: hold <b>A / Space</b>',
+  hint:'Drag or use ◀ ▶ to steer. Hold A for turbo.',
   preview:`<svg viewBox="0 0 240 150"><rect width="240" height="150" fill="#263238"/>
    <rect x="0" width="26" height="150" fill="#0d2b16"/><rect x="214" width="26" height="150" fill="#0d2b16"/>
    ${[0,1,2].map(i=>`<rect x="117" y="${8+i*52}" width="7" height="30" fill="#fff"/>`).join('')}
@@ -903,7 +902,7 @@ const GAMES=[
  {id:'pong',title:'Neon Pong Duel',sub:'1P VS CPU',make:makePong,
   c1:'#1c0b4d',c2:'#3d1a96',glow:'rgba(124,58,237,.5)',
   desc:'First to 7 against the CPU. Spin it off the edge of your paddle to beat it.',
-  hint:'Move: <b>▲ ▼ or drag</b> · The CPU gets faster every round',
+  hint:'Drag or use ▲ ▼ to move your paddle.',
   preview:`<svg viewBox="0 0 240 150"><rect width="240" height="150" fill="#060626"/>
    ${[0,1,2,3].map(i=>`<rect x="117" y="${14+i*36}" width="6" height="20" fill="rgba(125,249,255,.5)"/>`).join('')}
    <rect x="24" y="52" width="11" height="58" rx="4" fill="#00e5ff"/>
@@ -914,7 +913,7 @@ const GAMES=[
  {id:'rocks',title:'Rock Breaker',sub:'ASTEROID BLASTER',make:makeRocks,
   c1:'#3d2b06',c2:'#7a5a08',glow:'rgba(255,212,0,.4)',
   desc:'Blast the big rocks into little rocks. Watch your drift — space is slippery.',
-  hint:'Turn: <b>◀ ▶</b> · Thrust: <b>▲ / B</b> · Fire: <b>A / Space</b> · Or drag to fly',
+  hint:'Drag to fly and shoot. That is it.',
   preview:`<svg viewBox="0 0 240 150"><rect width="240" height="150" fill="#050514"/>
    <polygon points="52,30 78,18 94,40 82,66 54,68 38,48" fill="#3a2b55" stroke="#ffd400" stroke-width="3"/>
    <polygon points="176,86 198,76 212,96 200,118 178,116 166,100" fill="#3a2b55" stroke="#ffd400" stroke-width="3"/>
@@ -988,8 +987,8 @@ function openGame(id){
   $('initialsForm').hidden=true;
   $('pauseBtn').textContent='⏸ Pause';
   stage.classList.add('open');
-  renderBoard(); updateHud(); game.draw();
-  showOverlay(meta.title,meta.desc+'<br><br>'+meta.hint,'▶ START GAME');
+  renderBoard(); updateHud();
+  game.init(); mode='playing'; $('overlay').hidden=true; game.draw();
   sfx.coin();
   setTimeout(()=>stage.scrollIntoView({behavior:'smooth',block:'start'}),60);
 }
